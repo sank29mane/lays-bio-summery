@@ -38,59 +38,92 @@ The project utilizes **state-of-the-art transformer models** including T5-Base, 
 ```
 lays-bio-summery/
 ├── README.md                           # Project documentation
-├── Model_training(biolaysumm).ipynb    # Model training with LoRA/PEFT
-├── Evaluation.ipynb                    # Comprehensive model evaluation
+├── train.py                            # Script for training models
+├── evaluate_model.py                   # Script for evaluating models
+├── utils.py                            # Utility functions
+├── create_dummy_data.py                # Script to generate mock data for testing
 ├── requirements.txt                    # Python dependencies
+├── ANALYSIS_REPORT.md                  # Code quality analysis report
+├── Model_training(biolaysumm).ipynb    # Original training notebook (deprecated)
+├── Evaluation.ipynb                    # Original evaluation notebook (deprecated)
 ├── CONTRIBUTING.md                     # Contribution guidelines
-└── LICENSE                            # MIT License
+└── LICENSE                             # MIT License
 ```
-
-## 📚 Notebooks Description
-
-### 1. Model_training(biolaysumm).ipynb
-- **Purpose**: Training biomedical summarization models with advanced fine-tuning
-- **Contains**: 
-  - Data preprocessing for eLife and PLOS datasets
-  - Implementation of multiple transformer architectures
-  - LoRA and PEFT fine-tuning implementation
-  - Hyperparameter optimization
-  - Model checkpointing and saving
-  - Comparative training across all 6 models
-
-### 2. Evaluation.ipynb
-- **Purpose**: Comprehensive model evaluation and comparative analysis
-- **Contains**:
-  - Multi-dimensional evaluation metrics
-  - Relevance, readability, and factuality assessments
-  - Statistical analysis and model comparisons
-  - Performance visualization and insights
-  - Resource efficiency analysis
 
 ## 🛠️ Technologies Used
 
 - **Python**: Primary programming language
-- **TensorFlow**: Deep learning framework
-- **PyTorch**: Deep learning framework
+- **TensorFlow & PyTorch**: Deep learning frameworks
 - **Hugging Face Transformers**: Pre-trained model library
-- **LoRA**: Low-Rank Adaptation technique
-- **PEFT**: Parameter Efficient Fine-tuning library
-- **Jupyter Notebooks**: Development environment
+- **LoRA & PEFT**: Efficient fine-tuning techniques
 - **Natural Language Processing**: Advanced text processing
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+```bash
+# Install required dependencies
+pip install -r requirements.txt
+```
+
+### Mock Data Generation (For Testing)
+
+If you don't have access to the full dataset, you can generate dummy data to test the pipeline:
+
+```bash
+python create_dummy_data.py
+```
+This will create `dummy_data.jsonl`.
+
+### Training
+
+To train a model (e.g., Phi-2):
+
+```bash
+python train.py \
+  --model_name microsoft/phi-2 \
+  --model_type causal \
+  --train_file dummy_data.jsonl \
+  --output_dir output_phi2 \
+  --epochs 1
+```
+
+For T5 (Seq2Seq):
+
+```bash
+python train.py \
+  --model_name google/flan-t5-base \
+  --model_type seq2seq \
+  --train_file dummy_data.jsonl \
+  --output_dir output_t5 \
+  --epochs 1
+```
+
+### Evaluation
+
+To evaluate a trained model:
+
+```bash
+python evaluate_model.py \
+  --model_path output_phi2 \
+  --model_type causal \
+  --test_file dummy_data.jsonl \
+  --output_dir results_phi2
+```
 
 ## 📊 Evaluation Metrics
 
 ### Relevance Assessment
 - **ROUGE (1, 2, L)**: Measures overlap between generated and reference summaries
 - **BERTScore**: Semantic similarity assessment using contextualized embeddings
-- **Coverage**: Assessment of main point preservation
 
 ### Readability Analysis
 - **Flesch-Kincaid Grade Level (FKGL)**: Measures text complexity and grade level
 - **Dale-Chall Readability Score (DCRS)**: Evaluates ease of understanding for lay readers
 
 ### Factuality Verification
-- **BARTScore**: Ensures accuracy and consistency with original articles
-- **Factual consistency**: Verification against source material
+- **SummaC**: Ensures factual consistency with original articles
 
 ## 🏆 Key Findings & Results
 
@@ -107,41 +140,6 @@ lays-bio-summery/
 - ✅ **Resource Utilization**: Optimal computational efficiency
 - ✅ **Cost-effectiveness**: Best performance-to-resource ratio
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-```bash
-# Install required dependencies
-pip install -r requirements.txt
-
-# Additional packages for advanced features
-pip install transformers[torch] datasets evaluate
-pip install peft accelerate bitsandbytes
-```
-
-### Running the Project
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/sank29mane/lays-bio-summery.git
-   cd lays-bio-summery
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Launch Jupyter Notebook**:
-   ```bash
-   jupyter notebook
-   ```
-
-4. **Run the notebooks in sequence**:
-   - First: `Model_training(biolaysumm).ipynb` - Train models with LoRA/PEFT
-   - Then: `Evaluation.ipynb` - Evaluate and compare all models
-
 ## 🔬 Use Cases & Applications
 
 - **Patient Education**: Convert medical research into patient-friendly summaries
@@ -150,16 +148,6 @@ pip install peft accelerate bitsandbytes
 - **Medical Journalism**: Support science writers and health journalists
 - **Educational Resources**: Create teaching materials for health education
 - **Policy Making**: Provide accessible summaries for health policy decisions
-
-## 📈 Future Enhancements
-
-- [ ] **Multi-language Support**: Extend to non-English biomedical literature
-- [ ] **Real-time API**: Deploy as a web service for instant summarization
-- [ ] **Domain Expansion**: Include clinical trials and pharmaceutical research
-- [ ] **Interactive Interface**: Web-based tool for researchers and educators
-- [ ] **Advanced Evaluation**: Include human evaluation studies
-- [ ] **Integration**: Connect with PubMed and other biomedical databases
-- [ ] **Mobile Application**: Develop mobile app for on-the-go access
 
 ## 🤝 Contributing
 
