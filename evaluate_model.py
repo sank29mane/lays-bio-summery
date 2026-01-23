@@ -90,12 +90,8 @@ def evaluate_model(args):
 
     print("Computing SummaC...")
     # This might be slow, so maybe make it optional? I'll include it for now.
-    try:
-        summac_scores = compute_summac(predictions, inputs)
-        avg_summac = sum(summac_scores) / len(summac_scores)
-    except Exception as e:
-        print(f"SummaC computation failed: {e}")
-        avg_summac = None
+    summac_scores = compute_summac(predictions, inputs)
+    avg_summac = sum(summac_scores) / len(summac_scores)
 
     # Aggregate Readability
     avg_fkgl = sum([r['readability']['fkgl'] for r in results]) / len(results)
