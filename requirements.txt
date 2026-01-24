@@ -14,23 +14,21 @@ torch>=1.10.0
 torchvision>=0.11.0
 
 # Natural Language Processing
-transformers>=4.15.0
+transformers>=4.57.0
 nltk>=3.6.0
 spacy>=3.2.0
-
-# Text Processing
-re
-string
-collections
+peft>=0.18.0
+accelerate>=1.0.0
+bitsandbytes
+trl>=0.27.0
 
 # Evaluation Metrics
 rouge-score>=0.0.4
-bleu>=0.6.0
+evaluate
+textstat
+summac
+bert_score
 
 # Utilities
 tqdm>=4.62.0
 requests>=2.26.0
-logging
-json
-os
-sys
